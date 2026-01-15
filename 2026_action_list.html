@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026年やるべき行動リストベスト3</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .question-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9ff;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+
+        .question-number {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .question-text {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            padding: 15px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 15px;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .option.selected {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-submit:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .results {
+            display: none;
+        }
+
+        .results.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .result-header h2 {
+            color: #667eea;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .result-header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .ranking-item {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f8f9ff 0%, #fff 100%);
+            border-radius: 15px;
+            border: 2px solid #e8ebff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ranking-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 5px;
+            background: linear-gradient(180deg, #FFD700, #FFA500);
+        }
+
+        .ranking-item:nth-child(1)::before {
+            background: linear-gradient(180deg, #FFD700, #FFA500);
+        }
+
+        .ranking-item:nth-child(2)::before {
+            background: linear-gradient(180deg, #C0C0C0, #A8A8A8);
+        }
+
+        .ranking-item:nth-child(3)::before {
+            background: linear-gradient(180deg, #CD7F32, #8B4513);
+        }
+
+        .rank-badge {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .ranking-item:nth-child(1) .rank-badge {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .ranking-item:nth-child(2) .rank-badge {
+            background: linear-gradient(135deg, #C0C0C0, #A8A8A8);
+        }
+
+        .ranking-item:nth-child(3) .rank-badge {
+            background: linear-gradient(135deg, #CD7F32, #8B4513);
+        }
+
+        .action-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .action-reason {
+            color: #555;
+            line-height: 1.8;
+            font-size: 14px;
+            padding-left: 15px;
+            border-left: 3px solid #667eea;
+            margin-left: 5px;
+        }
+
+        .btn-reset {
+            width: 100%;
+            padding: 15px;
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+
+        .btn-reset:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .icon {
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="questionnaire">
+            <h1>💰 2026年やるべき行動リストベスト3</h1>
+            <p class="subtitle">あなたに最適な節約・節税・投資アクションを診断します</p>
+
+            <div class="question-section">
+                <div class="question-number">質問 1/5</div>
+                <div class="question-text">毎月のサブスクは3つ以上ありますか?</div>
+                <div class="options">
+                    <div class="option" data-question="q1" data-value="yes">はい、3つ以上あります</div>
+                    <div class="option" data-question="q1" data-value="no">いいえ、3つ未満です</div>
+                </div>
+            </div>
+
+            <div class="question-section">
+                <div class="question-number">質問 2/5</div>
+                <div class="question-text">ふるさと納税を活用していますか?</div>
+                <div class="options">
+                    <div class="option" data-question="q2" data-value="yes">はい、活用しています</div>
+                    <div class="option" data-question="q2" data-value="no">いいえ、していません</div>
+                </div>
+            </div>
+
+            <div class="question-section">
+                <div class="question-number">質問 3/5</div>
+                <div class="question-text">iDeCoやNISAを活用していますか?</div>
+                <div class="options">
+                    <div class="option" data-question="q3" data-value="yes">はい、活用しています</div>
+                    <div class="option" data-question="q3" data-value="no">いいえ、していません</div>
+                </div>
+            </div>
+
+            <div class="question-section">
+                <div class="question-number">質問 4/5</div>
+                <div class="question-text">コンビニに立ち寄る頻度は週3回以上ですか?</div>
+                <div class="options">
+                    <div class="option" data-question="q4" data-value="yes">はい、週3回以上</div>
+                    <div class="option" data-question="q4" data-value="no">いいえ、週3回未満</div>
+                </div>
+            </div>
+
+            <div class="question-section">
+                <div class="question-number">質問 5/5</div>
+                <div class="question-text">年収はいくらですか?</div>
+                <input type="number" id="income" placeholder="例: 400" min="0" step="1">
+                <div style="font-size: 12px; color: #999; margin-top: 5px;">※万円単位で入力してください</div>
+                <div class="error-message" id="income-error">年収を入力してください</div>
+            </div>
+
+            <button class="btn-submit" id="submitBtn" disabled>診断結果を見る</button>
+        </div>
+
+        <div class="results" id="results">
+            <div class="result-header">
+                <h2>🎯 あなたへのおすすめ行動リスト</h2>
+                <p>2026年はこの3つから始めましょう！</p>
+            </div>
+            <div id="rankingList"></div>
+            <button class="btn-reset" id="resetBtn">もう一度診断する</button>
+        </div>
+    </div>
+
+    <script>
+        const answers = {
+            q1: null,
+            q2: null,
+            q3: null,
+            q4: null,
+            income: null
+        };
+
+        // オプション選択
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                const question = this.dataset.question;
+                const value = this.dataset.value;
+                
+                // 同じ質問の他のオプションの選択を解除
+                document.querySelectorAll(\`[data-question="\${question}"]\`).forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                // 選択されたオプションをマーク
+                this.classList.add('selected');
+                answers[question] = value;
+                
+                checkFormCompletion();
+            });
+        });
+
+        // 年収入力
+        document.getElementById('income').addEventListener('input', function() {
+            answers.income = this.value ? parseInt(this.value) : null;
+            document.getElementById('income-error').style.display = 'none';
+            checkFormCompletion();
+        });
+
+        // フォーム完了チェック
+        function checkFormCompletion() {
+            const allAnswered = answers.q1 && answers.q2 && answers.q3 && answers.q4 && answers.income;
+            document.getElementById('submitBtn').disabled = !allAnswered;
+        }
+
+        // 診断ロジック
+        function generateRecommendations() {
+            const recommendations = [];
+            const score = {
+                subscription: 0,
+                furusato: 0,
+                nisa: 0,
+                convenience: 0,
+                income: 0
+            };
+
+            // スコアリング
+            if (answers.q1 === 'yes') score.subscription = 10;
+            if (answers.q2 === 'no') score.furusato = 15;
+            if (answers.q3 === 'no') score.nisa = 20;
+            if (answers.q4 === 'yes') score.convenience = 8;
+            
+            // 年収による優先度調整
+            const income = answers.income;
+            if (income >= 300 && answers.q2 === 'no') score.furusato += 10;
+            if (income >= 400 && answers.q3 === 'no') score.nisa += 15;
+            if (income < 300) score.convenience += 5;
+            if (income < 400) score.subscription += 5;
+
+            // 推奨アクション定義
+            const actions = [
+                {
+                    key: 'nisa',
+                    score: score.nisa,
+                    title: '新NISA（少額投資非課税制度）を始める',
+                    reason: '2024年から新NISAがスタートし、年間最大360万円（成長投資枠240万円+つみたて投資枠120万円）まで非課税で投資できます。運用益が非課税になるため、長期的な資産形成に最適です。初心者でも始めやすいインデックスファンドから少額でスタートできます。'
+                },
+                {
+                    key: 'furusato',
+                    score: score.furusato,
+                    title: 'ふるさと納税で実質2,000円で返礼品をもらう',
+                    reason: '年収に応じた控除上限額内であれば、実質2,000円の自己負担で地域の特産品がもらえます。食費の節約にもなり、税金の控除も受けられる一石二鳥の制度です。ワンストップ特例制度を使えば確定申告も不要で簡単に始められます。'
+                },
+                {
+                    key: 'subscription',
+                    score: score.subscription,
+                    title: 'サブスク契約を見直して年間数万円を節約',
+                    reason: '使っていないサブスクや重複しているサービスを解約するだけで、年間3〜5万円の節約が可能です。動画配信、音楽、アプリなど、本当に使っているものだけに絞りましょう。定期的な見直しが節約の第一歩です。'
+                },
+                {
+                    key: 'ideco',
+                    score: income >= 300 && answers.q3 === 'no' ? 18 : 10,
+                    title: 'iDeCo（個人型確定拠出年金）で節税しながら老後資金を準備',
+                    reason: '掛金が全額所得控除になるため、所得税・住民税が軽減されます。年収400万円の場合、月2万円の積立で年間約4.8万円の節税効果があります。60歳まで引き出せないため、強制的に老後資金を貯められるメリットもあります。'
+                },
+                {
+                    key: 'convenience',
+                    score: score.convenience,
+                    title: 'コンビニ利用を減らしてスーパーやネット活用',
+                    reason: 'コンビニは便利ですが、同じ商品でもスーパーより20〜30%割高です。週3回×500円の利用を減らすだけで年間約7.8万円の節約になります。まとめ買いや自炊の習慣をつけることで、健康的で経済的な生活が実現できます。'
+                },
+                {
+                    key: 'cashless',
+                    score: income >= 200 ? 12 : 8,
+                    title: 'キャッシュレス決済でポイント還元を最大化',
+                    reason: '現金払いからキャッシュレス決済に変えるだけで1〜3%のポイント還元が受けられます。年間支出300万円なら、3万円以上のポイントが貯まります。特に高還元率のクレジットカードやQR決済を組み合わせることで、さらにお得になります。'
+                }
+            ];
+
+            // スコアでソートしてトップ3を取得
+            const sortedActions = actions.sort((a, b) => b.score - a.score);
+            return sortedActions.slice(0, 3);
+        }
+
+        // 結果表示
+        document.getElementById('submitBtn').addEventListener('click', function() {
+            const recommendations = generateRecommendations();
+            const rankingList = document.getElementById('rankingList');
+            rankingList.innerHTML = '';
+
+            recommendations.forEach((rec, index) => {
+                const rankItem = document.createElement('div');
+                rankItem.className = 'ranking-item';
+                rankItem.innerHTML = \`
+                    <div class="rank-badge">\${index + 1}</div>
+                    <div class="action-title">\${rec.title}</div>
+                    <div class="action-reason">\${rec.reason}</div>
+                \`;
+                rankingList.appendChild(rankItem);
+            });
+
+            document.getElementById('questionnaire').style.display = 'none';
+            document.getElementById('results').classList.add('show');
+        });
+
+        // リセット
+        document.getElementById('resetBtn').addEventListener('click', function() {
+            // 回答をリセット
+            Object.keys(answers).forEach(key => answers[key] = null);
+            
+            // 選択状態をリセット
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            document.getElementById('income').value = '';
+            document.getElementById('submitBtn').disabled = true;
+            
+            document.getElementById('results').classList.remove('show');
+            document.getElementById('questionnaire').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
